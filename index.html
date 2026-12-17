@@ -1,29 +1,2601 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Asphakh | Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheik Asphakh // Cyber Defense Portfolio</title>
+  <meta name="description" content="Cybersecurity student portfolio of Sheik Asphakh — ANITS Class of 2029. Focused on SOC Operations, Threat Hunting, MalGuard, MailGuard, and Secure Systems." />
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    body { font-family: Arial; max-width: 700px; margin: 40px auto; padding: 0 16px; }
-    h1 { color: #1f3a5f; }
+    /* =========================================================================
+       1. DESIGN TOKENS & CORE VARIABLES
+       ========================================================================= */
+    :root {
+      --bg-void: #05080f;
+      --bg-panel: rgba(11, 17, 29, 0.78);
+      --bg-panel-solid: #0b111d;
+      --bg-elevated: rgba(18, 27, 45, 0.85);
+      --border-subtle: rgba(56, 189, 248, 0.14);
+      --border-active: rgba(0, 240, 255, 0.55);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-cyan: #00f0ff;
+      --accent-cyan-dim: rgba(0, 240, 255, 0.12);
+      --accent-emerald: #10b981;
+      --accent-emerald-dim: rgba(16, 185, 129, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-dim: rgba(245, 158, 11, 0.14);
+      --accent-crimson: #ef4444;
+      --accent-crimson-dim: rgba(239, 68, 68, 0.14);
+      --accent-violet: #8b5cf6;
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-glow: 0 0 28px rgba(0, 240, 255, 0.14);
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.07), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.06), transparent 40%),
+        var(--bg-void);
+    }
+
+    /* Interactive Network Canvas behind everything */
+    #cyber-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Subtle Tactical Grid Overlay */
+    .hud-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 40%, black 45%, transparent 95%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 80px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =========================================================================
+       3. TOP TELEMETRY NAVBAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 12, 22, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+    }
+
+    .brand-shield {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--accent-emerald);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    /* =========================================================================
+       4. SHARED SECTION HEADERS & GLASS PANELS
+       ========================================================================= */
+    section {
+      margin-top: 84px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent-cyan);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-title .muted {
+      color: var(--text-muted);
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      max-width: 660px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .cyber-card {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .cyber-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), transparent 40%, rgba(16, 185, 129, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .cyber-card:hover {
+      border-color: var(--border-active);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* =========================================================================
+       5. HERO SECTION & INTERACTIVE KALI-STYLE TERMINAL
+       ========================================================================= */
+    .hero {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-dossier {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .clearance-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    .hero-name {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      background: linear-gradient(95deg, #ffffff 30%, #7dd3fc 70%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      color: var(--accent-emerald);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-bio {
+      margin-top: 16px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 56ch;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .meta-cell {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 9, 17, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Icon-Only Secure Comms Dock (Email hidden, only clickable symbols!) */
+    .comms-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .icon-dock {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--text-primary);
+      transition: var(--transition-fast);
+    }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+      transition: transform var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 240, 255, 0.22);
+    }
+
+    .icon-btn:hover svg {
+      transform: scale(1.08);
+    }
+
+    /* Accessible Tooltip without exposing email text */
+    .icon-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-fast);
+    }
+
+    .icon-btn:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #031118;
+      background: linear-gradient(135deg, var(--accent-cyan), #38bdf8);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.3);
+      transition: var(--transition-fast);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 240, 255, 0.45);
+    }
+
+    /* Interactive Terminal Card */
+    .terminal-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      background: rgba(6, 10, 18, 0.92);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .terminal-body {
+      flex: 1;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.62;
+      overflow-y: auto;
+      max-height: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .term-line {
+      word-break: break-word;
+    }
+
+    .t-prompt { color: var(--accent-emerald); }
+    .t-cmd { color: var(--text-primary); font-weight: 600; }
+    .t-cyan { color: var(--accent-cyan); }
+    .t-amber { color: var(--accent-amber); }
+    .t-muted { color: var(--text-secondary); }
+
+    .terminal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(10, 16, 28, 0.7);
+    }
+
+    .cmd-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      transition: var(--transition-fast);
+    }
+
+    .cmd-chip:hover {
+      background: rgba(0, 240, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(4, 7, 13, 0.95);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .terminal-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================================
+       6. CYBER QUOTE TRANSCEIVER BANNER
+       ========================================================================= */
+    .quote-transceiver {
+      margin-top: 28px;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.07), rgba(11, 17, 29, 0.88) 40%, rgba(16, 185, 129, 0.06));
+    }
+
+    .quote-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.8vw, 1.24rem);
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .quote-author {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+    }
+
+    .quote-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.09);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      transition: var(--transition-fast);
+    }
+
+    .quote-btn:hover {
+      background: rgba(0, 240, 255, 0.18);
+    }
+
+    /* =========================================================================
+       7. UNIQUE SKILLS MATRIX ("ARSENAL // TACTICAL CAPABILITY INSPECTOR")
+       Reimagined completely differently from static boxed lists!
+       ========================================================================= */
+    .arsenal-controls {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .domain-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: var(--transition-fast);
+    }
+
+    .domain-tab .hex-id {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+    }
+
+    .domain-tab:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      color: var(--text-primary);
+    }
+
+    .domain-tab.active {
+      color: #04131c;
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.32);
+    }
+
+    .domain-tab.active .hex-id {
+      color: #04131c;
+    }
+
+    .arsenal-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Hex-Node Skill Constellation Grid */
+    .node-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-node {
+      position: relative;
+      text-align: left;
+      padding: 15px 15px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 16, 28, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-node:hover,
+    .skill-node.selected {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 240, 255, 0.12);
+    }
+
+    .skill-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .skill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .cat-prog { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+    .cat-cyber { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .cat-tools { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .cat-focus { background: #a855f7; box-shadow: 0 0 8px #a855f7; }
+
+    .skill-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .skill-bar-track {
+      height: 3px;
+      width: 100%;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+    }
+
+    /* Right-side Live Capability Inspector */
+    .inspector-panel {
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .inspector-radar {
+      margin: 18px auto 14px;
+      width: 170px;
+      height: 170px;
+      display: block;
+    }
+
+    .inspector-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .inspector-cat {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .inspector-desc {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .inspector-tags {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .inspector-tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    /* =========================================================================
+       8. DEPLOYED CYBER OPERATIONS & LIVE MINI-SOC SIMULATOR
+       (Mini-SOC, MalGuard, MailGuard, NetSentinel)
+       ========================================================================= */
+    .projects-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .project-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-dim);
+    }
+
+    .project-badge.amber {
+      border-color: rgba(245, 158, 11, 0.38);
+      color: var(--accent-amber);
+      background: var(--accent-amber-dim);
+    }
+
+    .project-title {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .project-desc {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .project-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent-cyan);
+      transition: var(--transition-fast);
+    }
+
+    .project-action:hover {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    /* Security Node Showcase Card (Replaces Live Event Stream) */
+    .node-showcase {
+      padding: 36px 28px 28px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.08), transparent 58%),
+        radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.08), transparent 45%),
+        rgba(7, 11, 20, 0.88);
+    }
+
+    .node-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .node-meta-line {
+      width: 48px;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.28);
+      flex-shrink: 0;
+    }
+
+    .node-stage {
+      position: relative;
+      max-width: 560px;
+      margin: 44px auto 26px;
+      padding: 18px 24px;
+    }
+
+    .node-orbits {
+      position: absolute;
+      inset: -34px -38px;
+      width: calc(100% + 76px);
+      height: calc(100% + 68px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    .node-core {
+      position: relative;
+      z-index: 1;
+      padding: 26px 28px 24px;
+      border-radius: 6px;
+      background: linear-gradient(155deg, rgba(14, 23, 38, 0.94), rgba(8, 13, 24, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        inset 0 0 36px rgba(0, 240, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .node-core-top,
+    .node-core-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    .node-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent-emerald);
+    }
+
+    .node-sys-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .node-center {
+      text-align: center;
+      padding: 14px 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .node-shield-emblem {
+      color: var(--accent-cyan);
+      filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.45));
+    }
+
+    .node-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .node-headline .dot {
+      color: var(--accent-cyan);
+    }
+
+    .node-tagline {
+      max-width: 38ch;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .node-float-badge {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 4px;
+      background: rgba(11, 18, 30, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .node-float-badge svg {
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .node-badge-tr {
+      top: -10px;
+      right: -12px;
+    }
+
+    .node-badge-bl {
+      bottom: -14px;
+      left: -12px;
+    }
+
+    .node-index {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .node-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 14px 20px;
+      padding: 18px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(5, 9, 17, 0.55);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+    }
+
+    .node-star {
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       9. ACADEMIC CLEARANCE & TIMELINE (ANITS 2029)
+       ========================================================================= */
+    .edu-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .edu-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 26px;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-cyan), rgba(16, 185, 129, 0.35), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-void);
+      border: 2px solid var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+    }
+
+    .tl-title {
+      margin-top: 5px;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tl-desc {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .creed-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .creed-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 9, 17, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .creed-item h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-emerald);
+      margin-bottom: 6px;
+    }
+
+    .creed-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       10. FOOTER UPLINK & TOAST NOTIFICATION
+       ========================================================================= */
+    .footer-uplink {
+      margin-top: 84px;
+      padding: 48px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 17, 29, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 240, 255, 0.16);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .hero,
+      .arsenal-grid,
+      .projects-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inspector-panel {
+        position: static;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-dossier {
+        padding: 24px 20px;
+      }
+
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-transceiver {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .node-showcase {
+        padding: 26px 16px 22px;
+      }
+
+      .node-meta-top {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .node-stage {
+        padding: 14px 6px;
+        margin: 34px auto 22px;
+      }
+
+      .node-core {
+        padding: 32px 18px 28px;
+      }
+
+      .node-badge-tr {
+        top: -16px;
+        right: 0;
+        padding: 9px 12px;
+        font-size: 0.65rem;
+      }
+
+      .node-badge-bl {
+        bottom: -16px;
+        left: 0;
+        padding: 9px 12px;
+        font-size: 0.65rem;
+      }
+
+      .node-orbits {
+        inset: -12px -10px;
+        width: calc(100% + 20px);
+        height: calc(100% + 24px);
+      }
+
+      .status-pill .clock-text {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Asphakh</h1>
-  <p>Python Programming Student</p>
+  <!-- Subtle Animated Packet Mesh Canvas -->
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="hud-grid" aria-hidden="true"></div>
 
-  <h2>About Me</h2>
-  <p>I am learning Python, Git and GitHub.</p>
+  <div class="app-shell">
+    <!-- =====================================================================
+         TOP TELEMETRY BAR
+         ===================================================================== -->
+    <header class="topbar">
+      <a href="#top" class="brand" aria-label="Sheik Asphakh Home">
+        <span class="brand-shield">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span>
+          ASPHAKH.SEC
+          <span class="brand-sub">NODE // ANITS-2029</span>
+        </span>
+      </a>
 
-  <h2>Skills</h2>
-  <ul><li>Python</li><li>Git and GitHub</li><li>Linux</li></ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#arsenal">01. Arsenal</a>
+        <a href="#operations">02. Cyber Ops</a>
+        <a href="#soc-live">03. Mini-SOC</a>
+        <a href="#education">04. Clearance</a>
+        <a href="#uplink">05. Uplink</a>
+      </nav>
 
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="https://github.com/asphakh/python-practice">python-practice</a></li>
-  </ul>
+      <div class="nav-right">
+        <div class="status-pill" title="Live Telemetry Status">
+          <span class="pulse-dot"></span>
+          <span>DEFENSE ACTIVE</span>
+          <span class="clock-text" id="hud-clock">--:--:--</span>
+        </div>
+      </div>
+    </header>
 
-  <h2>Contact</h2>
-  <p>asphakh11@gmail.com</p>
+    <!-- =====================================================================
+         HERO: OPERATOR DOSSIER + INTERACTIVE CYBER TERMINAL
+         ===================================================================== -->
+    <main id="top">
+      <div class="hero">
+        <!-- Left Panel: Identity & Icon-Only Secure Comms -->
+        <article class="cyber-card hero-dossier">
+          <div>
+            <div class="clearance-tag">
+              <span>// OPERATOR DOSSIER</span>
+              <span>•</span>
+              <span>CLASS OF 2029</span>
+            </div>
+
+            <h1 class="hero-name" id="decrypt-name">Sheik Asphakh</h1>
+
+            <div class="hero-role">
+              <span>&gt;_ Cybersecurity Undergraduate</span>
+              <span style="color: var(--text-muted);">|</span>
+              <span style="color: var(--accent-cyan);">Blue Team &amp; Security Engineering</span>
+            </div>
+
+            <p class="hero-bio">
+              Pursuing a degree in <strong>Cybersecurity</strong> at
+              <strong>Anil Neerukonda Institute of Technology and Sciences (ANITS)</strong>.
+              I build defensive security labs—from lightweight <strong>Mini-SOC</strong> monitors and
+              <strong>MalGuard</strong> analyzers to <strong>MailGuard</strong> phishing shields—focused on
+              detecting threats before they become incidents.
+            </p>
+          </div>
+
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <div class="meta-label">Institution</div>
+              <div class="meta-value">ANITS, Visakhapatnam</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-label">Specialization</div>
+              <div class="meta-value">Cybersecurity</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-label">Expected Grad</div>
+              <div class="meta-value" style="color: var(--accent-emerald);">2029</div>
+            </div>
+          </div>
+
+          <!-- Icon-Only Links: Email text is NEVER displayed visibly -->
+          <div class="comms-row">
+            <div class="icon-dock" aria-label="Secure Contact Links">
+              <!-- EMAIL ICON (Opens mail client directly without displaying address) -->
+              <a
+                href="#"
+                class="icon-btn mail-trigger"
+                aria-label="Send Email"
+                data-tooltip="Launch Mail Client"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </a>
+
+              <!-- GITHUB ICON -->
+              <a
+                href="https://github.com/asphakh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="GitHub Profile"
+                data-tooltip="GitHub Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                  <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+              </a>
+
+              <!-- LINKEDIN ICON: Replace href="#" with your real LinkedIn URL later -->
+              <a
+                href="#"
+                class="icon-btn linkedin-trigger"
+                aria-label="LinkedIn Profile"
+                data-tooltip="LinkedIn (Uplink Ready)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect width="4" height="12" x="2" y="9"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </a>
+            </div>
+
+            <a href="#soc-live" class="cta-primary">
+              <span>Explore Security Node</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Right Panel: Interactive Cyber Terminal -->
+        <aside class="cyber-card terminal-card" aria-label="Interactive Portfolio Terminal">
+          <div class="terminal-header">
+            <div class="term-dots">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span>asphakh@kali-sec:~</span>
+            <span style="color: var(--accent-emerald);">TLS 1.3</span>
+          </div>
+
+          <div class="terminal-body" id="term-output">
+            <div class="term-line t-muted">[OK] Initializing Sheik Asphakh Defense Console...</div>
+            <div class="term-line t-cyan">[OK] Modules loaded: Mini-SOC, MalGuard, MailGuard, NetPulse.</div>
+            <div class="term-line t-muted">Type <span class="t-cmd">help</span> or click a quick command chip below.</div>
+          </div>
+
+          <div class="terminal-chips" aria-label="Quick Terminal Commands">
+            <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="cmd-chip" data-cmd="education">education</button>
+            <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+            <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+            <button type="button" class="cmd-chip" data-cmd="quote">quote</button>
+            <button type="button" class="cmd-chip" data-cmd="scan">scan</button>
+            <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+          </div>
+
+          <form class="terminal-input-row" id="term-form" autocomplete="off">
+            <span class="t-prompt">asphakh@sec:~$</span>
+            <input
+              type="text"
+              id="term-input"
+              placeholder="Enter command (e.g., whoami, scan, quote)..."
+              aria-label="Terminal Command Input"
+            />
+          </form>
+        </aside>
+      </div>
+
+      <!-- ===================================================================
+           CYBER QUOTE TRANSCEIVER
+           =================================================================== -->
+      <div class="cyber-card quote-transceiver" aria-live="polite">
+        <div>
+          <div class="quote-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+            </svg>
+            <span>ENCRYPTED CYBER INTEL // QUOTE FEED</span>
+          </div>
+          <p class="quote-text" id="quote-text">"Security is not a product, but a continuous process of vigilance and engineering."</p>
+          <div class="quote-author" id="quote-author">— Bruce Schneier (Adapted)</div>
+        </div>
+
+        <button type="button" class="quote-btn" id="next-quote-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span>Decrypt Next</span>
+        </button>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 1: INTERACTIVE CAPABILITY MATRIX (UNIQUE REIMAGINING)
+           =================================================================== -->
+      <section id="arsenal">
+        <div class="section-kicker">01 // Tactical Capability Matrix</div>
+        <h2 class="section-title">Cyber Arsenal <span class="muted">&amp; Telemetry.</span></h2>
+        <p class="section-desc">
+          An interactive breakdown of my coursework, lab experiments, and defensive engineering stack.
+          Filter by domain or click any capability node to inspect its operational role.
+        </p>
+
+        <!-- Filter Tabs -->
+        <div class="arsenal-controls" role="tablist" aria-label="Skill Domains">
+          <button type="button" class="domain-tab active" data-filter="all">
+            <span class="hex-id">0x00</span> ALL NODES (19)
+          </button>
+          <button type="button" class="domain-tab" data-filter="programming">
+            <span class="hex-id">0x01</span> PROGRAMMING
+          </button>
+          <button type="button" class="domain-tab" data-filter="cybersecurity">
+            <span class="hex-id">0x02</span> CYBERSECURITY
+          </button>
+          <button type="button" class="domain-tab" data-filter="tools">
+            <span class="hex-id">0x03</span> TOOLS &amp; PLATFORMS
+          </button>
+          <button type="button" class="domain-tab" data-filter="interests">
+            <span class="hex-id">0x04</span> RESEARCH &amp; FOCUS
+          </button>
+        </div>
+
+        <div class="arsenal-grid">
+          <!-- Left: Dynamic Interactive Skill Nodes -->
+          <div class="node-matrix" id="skill-matrix" aria-label="Interactive Skill Nodes">
+            <!-- Populated dynamically via JS for instant filtering & inspection -->
+          </div>
+
+          <!-- Right: Live Tactical Inspector with SVG Radar -->
+          <aside class="cyber-card inspector-panel" aria-live="polite">
+            <div class="inspector-header">
+              <span>// MODULE INSPECTOR</span>
+              <span id="insp-code">MOD-01</span>
+            </div>
+
+            <!-- Tactical SVG Capability Radar -->
+            <svg class="inspector-radar" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.04" />
+                </radialGradient>
+              </defs>
+              <!-- Concentric rings -->
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 4" />
+              <circle cx="100" cy="100" r="56" fill="none" stroke="rgba(148,163,184,0.16)" />
+              <circle cx="100" cy="100" r="30" fill="none" stroke="rgba(148,163,184,0.16)" />
+              <!-- Crosshairs -->
+              <line x1="100" y1="12" x2="100" y2="188" stroke="rgba(0,240,255,0.18)" />
+              <line x1="12" y1="100" x2="188" y2="100" stroke="rgba(0,240,255,0.18)" />
+              <!-- Dynamic Polygon -->
+              <polygon id="radar-poly" points="100,26 168,100 100,164 38,100" fill="url(#radarGrad)" stroke="#00f0ff" stroke-width="2" />
+              <!-- Axis Labels -->
+              <text x="100" y="10" text-anchor="middle" fill="#64748b" font-size="8" font-family="JetBrains Mono">CODE</text>
+              <text x="193" y="103" text-anchor="end" fill="#64748b" font-size="8" font-family="JetBrains Mono">OPS</text>
+              <text x="100" y="198" text-anchor="middle" fill="#64748b" font-size="8" font-family="JetBrains Mono">LABS</text>
+              <text x="6" y="103" text-anchor="start" fill="#64748b" font-size="8" font-family="JetBrains Mono">SEC</text>
+            </svg>
+
+            <h3 class="inspector-title" id="insp-title">Python</h3>
+            <div class="inspector-cat" id="insp-cat">0x01 // PROGRAMMING</div>
+            <p class="inspector-desc" id="insp-desc">
+              Primary scripting engine for building automated log parsers, Mini-SOC alert pipelines, malware hash scanners, and Streamlit security dashboards.
+            </p>
+            <div class="inspector-tags" id="insp-tags">
+              <span class="inspector-tag">Automation</span>
+              <span class="inspector-tag">Log Parsing</span>
+              <span class="inspector-tag">SOC Scripts</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: CYBER OPERATIONS & DEFENSIVE PROJECTS
+           (Mini-SOC, MalGuard, MailGuard, NetPulse)
+           =================================================================== -->
+      <section id="operations">
+        <div class="section-kicker">02 // Deployed Defense Systems</div>
+        <h2 class="section-title">Cybersecurity <span class="muted">Lab Builds.</span></h2>
+        <p class="section-desc">
+          Hands-on security engineering concepts and student-built defense modules crafted to practice
+          detection engineering, threat triage, and secure system design.
+        </p>
+
+        <div class="projects-grid">
+          <!-- Project 1: Mini-SOC -->
+          <article class="cyber-card project-card">
+            <div>
+              <div class="project-top">
+                <div class="project-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4M6 10l3-2 3 3 4-4 2 2"/>
+                  </svg>
+                </div>
+                <span class="project-badge">SOC Operations</span>
+              </div>
+              <h3 class="project-title">Mini-SOC</h3>
+              <div class="project-sub">Lightweight SIEM &amp; Log Telemetry Dashboard</div>
+              <p class="project-desc">
+                A compact Security Operations Center workbench that ingests authentication and firewall logs,
+                correlates brute-force spikes, classifies alert severity, and visualizes real-time threat metrics.
+              </p>
+            </div>
+            <div>
+              <div class="project-metrics">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Streamlit</span>
+                <span class="tech-pill">SQL</span>
+                <span class="tech-pill">Log Analysis</span>
+              </div>
+              <div class="project-footer" style="margin-top: 16px;">
+                <span style="color: var(--text-muted);">MODULE // SIEM-LITE</span>
+                <a href="https://github.com/asphakh" target="_blank" rel="noopener noreferrer" class="project-action">View GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: MalGuard -->
+          <article class="cyber-card project-card">
+            <div>
+              <div class="project-top">
+                <div class="project-icon" style="color: var(--accent-emerald); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.1);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M12 8v4M12 16h.01"/>
+                  </svg>
+                </div>
+                <span class="project-badge">Malware Defense</span>
+              </div>
+              <h3 class="project-title">MalGuard</h3>
+              <div class="project-sub">Static Malware Triage &amp; Hash Sentinel</div>
+              <p class="project-desc">
+                An automated static inspection utility that hashes suspicious files (SHA-256), evaluates
+                binary entropy anomalies, extracts strings, and flags risky indicators prior to sandbox execution.
+              </p>
+            </div>
+            <div>
+              <div class="project-metrics">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Digital Forensics</span>
+                <span class="tech-pill">Detection Eng</span>
+                <span class="tech-pill">Kali Linux</span>
+              </div>
+              <div class="project-footer" style="margin-top: 16px;">
+                <span style="color: var(--text-muted);">MODULE // MAL-SCAN</span>
+                <a href="https://github.com/asphakh" target="_blank" rel="noopener noreferrer" class="project-action">View GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: MailGuard -->
+          <article class="cyber-card project-card">
+            <div>
+              <div class="project-top">
+                <div class="project-icon" style="color: var(--accent-amber); border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.1);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </div>
+                <span class="project-badge amber">Phishing Shield</span>
+              </div>
+              <h3 class="project-title">MailGuard</h3>
+              <div class="project-sub">Email Header &amp; Phishing Risk Analyzer</div>
+              <p class="project-desc">
+                Inspects raw email headers for SPF, DKIM, and DMARC misconfigurations, flags lookalike
+                spoofed domains, and scores phishing indicators using rule-based and AI-assisted heuristics.
+              </p>
+            </div>
+            <div>
+              <div class="project-metrics">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">AI Cybersecurity</span>
+                <span class="tech-pill">Threat Hunting</span>
+                <span class="tech-pill">Streamlit</span>
+              </div>
+              <div class="project-footer" style="margin-top: 16px;">
+                <span style="color: var(--text-muted);">MODULE // PHISH-CHECK</span>
+                <a href="https://github.com/asphakh" target="_blank" rel="noopener noreferrer" class="project-action">View GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: NetSentinel -->
+          <article class="cyber-card project-card">
+            <div>
+              <div class="project-top">
+                <div class="project-icon" style="color: #a855f7; border-color: rgba(168,85,247,0.35); background: rgba(168,85,247,0.1);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>
+                  </svg>
+                </div>
+                <span class="project-badge">Packet Ops</span>
+              </div>
+              <h3 class="project-title">NetSentinel</h3>
+              <div class="project-sub">Network Anomaly &amp; Port-Scan Detector</div>
+              <p class="project-desc">
+                Kali Linux &amp; Wireshark-assisted packet analysis workflow that surfaces SYN flood patterns,
+                unauthorized port sweeps, and suspicious outbound DNS queries across local lab networks.
+              </p>
+            </div>
+            <div>
+              <div class="project-metrics">
+                <span class="tech-pill">Wireshark</span>
+                <span class="tech-pill">Kali Linux</span>
+                <span class="tech-pill">Network Security</span>
+                <span class="tech-pill">C / Python</span>
+              </div>
+              <div class="project-footer" style="margin-top: 16px;">
+                <span style="color: var(--text-muted);">MODULE // PCAP-WATCH</span>
+                <a href="https://github.com/asphakh" target="_blank" rel="noopener noreferrer" class="project-action">View GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: SECURITY NODE VISUAL SHOWCASE
+           =================================================================== -->
+      <section id="soc-live">
+        <div class="cyber-card node-showcase">
+          <div class="node-meta-top">
+            <span>BASED IN INDIA</span>
+            <span class="node-meta-line" aria-hidden="true"></span>
+            <span>OPEN TO LEARNING &amp; COLLABORATION</span>
+          </div>
+
+          <div class="node-stage">
+            <!-- Subtle Concentric Orbital Rings Behind Card -->
+            <svg class="node-orbits" viewBox="0 0 640 460" fill="none" aria-hidden="true">
+              <ellipse cx="320" cy="230" rx="285" ry="185" stroke="rgba(139, 92, 246, 0.16)" stroke-width="1" />
+              <ellipse cx="320" cy="230" rx="250" ry="205" stroke="rgba(0, 240, 255, 0.13)" stroke-width="1" transform="rotate(-12 320 230)" />
+              <ellipse cx="320" cy="230" rx="225" ry="165" stroke="rgba(56, 189, 248, 0.11)" stroke-width="1" stroke-dasharray="4 6" transform="rotate(10 320 230)" />
+            </svg>
+
+            <!-- Top-Right Overlapping Badge: IDENTITY & TRUST -->
+            <div class="node-float-badge node-badge-tr">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                <path d="M2 12a10 10 0 0 1 18-6"/>
+                <path d="M2 16h.01"/>
+                <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+              </svg>
+              <span>IDENTITY &amp; TRUST</span>
+            </div>
+
+            <!-- Central Sleek Security Node Card -->
+            <div class="node-core">
+              <div class="node-core-top">
+                <span>SECURITY_NODE_001</span>
+                <span class="node-live-tag">
+                  <span class="pulse-dot"></span>
+                  <span>LIVE</span>
+                </span>
+              </div>
+
+              <div class="node-center">
+                <svg class="node-shield-emblem" viewBox="0 0 24 24" width="66" height="66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+
+                <h3 class="node-headline">
+                  DEFEND<span class="dot">.</span> DETECT<span class="dot">.</span> BUILD<span class="dot">.</span>
+                </h3>
+
+                <p class="node-tagline">
+                  THINK LIKE AN ENGINEER. DEFEND LIKE A GUARDIAN.
+                </p>
+              </div>
+
+              <div class="node-core-bottom">
+                <span class="node-sys-tag">
+                  <span class="pulse-dot" style="background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);"></span>
+                  <span>SYSTEMS THINKING</span>
+                </span>
+                <span>v.2026</span>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Overlapping Badge: THREAT INTELLIGENCE -->
+            <div class="node-float-badge node-badge-bl">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <span>THREAT INTELLIGENCE</span>
+            </div>
+          </div>
+
+          <div class="node-index">03 — 05</div>
+
+          <div class="node-pillars" aria-label="Core Principles">
+            <span>TECHNOLOGY</span>
+            <span class="node-star" aria-hidden="true">&#10035;</span>
+            <span>LEADERSHIP</span>
+            <span class="node-star" aria-hidden="true">&#10035;</span>
+            <span>SECURITY</span>
+            <span class="node-star" aria-hidden="true">&#10035;</span>
+            <span>INNOVATION</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: EDUCATION (ANITS 2029) & CYBER PHILOSOPHY
+           =================================================================== -->
+      <section id="education">
+        <div class="section-kicker">04 // Academic Clearance &amp; Creed</div>
+        <h2 class="section-title">Education <span class="muted">&amp; Defense Mindset.</span></h2>
+
+        <div class="edu-grid">
+          <article class="cyber-card edu-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span class="clearance-tag">ACADEMIC RECORD</span>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent-emerald);">EXPECTED GRADUATION: 2029</span>
+            </div>
+
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-year">PRESENT — 2029</div>
+                <div class="tl-title">Cybersecurity Degree — Anil Neerukonda Institute of Technology and Sciences (ANITS)</div>
+                <p class="tl-desc">
+                  Building a rock-solid foundation in secure programming (C, Python, SQL), operating systems,
+                  networking protocols, cryptography, and defensive security engineering.
+                </p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-year">HANDS-ON LABS</div>
+                <div class="tl-title">Blue Team, SOC &amp; Forensics Practice</div>
+                <p class="tl-desc">
+                  Configuring Kali Linux lab environments, inspecting live packet captures in Wireshark,
+                  writing detection rules, and developing student prototypes like Mini-SOC, MalGuard, and MailGuard.
+                </p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-year">NEXT HORIZON // 2027–2029</div>
+                <div class="tl-title">AI Cybersecurity &amp; Detection Engineering</div>
+                <p class="tl-desc">
+                  Expanding into ML-driven anomaly detection, automated incident response playbooks,
+                  Capture The Flag (CTF) competitions, and enterprise security internships.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="cyber-card creed-card">
+            <div>
+              <div class="clearance-tag" style="color: var(--accent-amber); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08);">
+                DEFENDER'S CREED
+              </div>
+              <h3 style="margin-top: 14px; font-family: var(--font-display); font-size: 1.3rem;">
+                Guiding Cyber Quotes
+              </h3>
+            </div>
+
+            <div class="creed-item">
+              <h4>// 01. OFFENSE INFORMS DEFENSE</h4>
+              <p>"Know the attacker's playbook not to break systems, but to engineer defenses that never blink."</p>
+            </div>
+
+            <div class="creed-item">
+              <h4>// 02. VISIBILITY IS SURVIVAL</h4>
+              <p>"You cannot defend what you cannot see—every log line tells a story if you know how to hunt it."</p>
+            </div>
+
+            <div class="creed-item">
+              <h4>// 03. SECURE BY DESIGN</h4>
+              <p>"Amateurs hack systems; professionals build resilient architectures where security is the default."</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: FOOTER SECURE UPLINK (ICON-ONLY CONTACT LINKS)
+           =================================================================== -->
+      <footer id="uplink" class="cyber-card footer-uplink">
+        <div class="section-kicker" style="margin-bottom: 0;">05 // Encrypted Communications</div>
+        <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+          Establish a <span style="color: var(--accent-cyan);">Secure Uplink.</span>
+        </h2>
+        <p style="max-width: 520px; color: var(--text-secondary); font-size: 0.94rem;">
+          Open to cybersecurity collaborations, student research, CTF teams, and security engineering opportunities.
+          Click a symbol below to connect directly.
+        </p>
+
+        <!-- Icon-only contact bar: Email text remains strictly hidden -->
+        <div class="icon-dock" aria-label="Footer Contact Symbols">
+          <a
+            href="#"
+            class="icon-btn mail-trigger"
+            aria-label="Send Email"
+            data-tooltip="Open Mail App"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/asphakh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="GitHub"
+            data-tooltip="GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+
+          <!-- LINKEDIN ICON: Replace href="#" with your real LinkedIn URL later -->
+          <a
+            href="#"
+            class="icon-btn linkedin-trigger"
+            aria-label="LinkedIn"
+            data-tooltip="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect width="4" height="12" x="2" y="9"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-note">
+          &copy; <span id="year-now">2026</span> Sheik Asphakh · ANITS Cybersecurity (Class of 2029) · Hosted on GitHub Pages
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Non-blocking Cyber Toast Notification -->
+  <div class="toast" id="cyber-toast" role="status" aria-live="polite">
+    <span class="pulse-dot"></span>
+    <span id="toast-msg">System Ready</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       PORTFOLIO INTERACTIVE ENGINE
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         CONFIGURATION — EASY TO UPDATE LATER
+         ----------------------------------------------------------------------- */
+      // Email is assembled dynamically on click so it is NEVER visible on screen
+      // and resists basic scraper bots while still opening your mail client.
+      const MAIL_USER = 'asphakh11';
+      const MAIL_DOMAIN = 'gmail.com';
+
+      // >>> UPDATE YOUR LINKEDIN URL HERE WHEN READY <<<
+      // Example: const LINKEDIN_URL = 'https://www.linkedin.com/in/sheik-asphakh/';
+      const LINKEDIN_URL = '';
+
+      /* -----------------------------------------------------------------------
+         TOAST NOTIFICATION HELPER (Never uses alert/confirm)
+         ----------------------------------------------------------------------- */
+      const toastEl = document.getElementById('cyber-toast');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      /* -----------------------------------------------------------------------
+         SECURE ICON-ONLY CONTACT HANDLERS
+         ----------------------------------------------------------------------- */
+      document.querySelectorAll('.mail-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const mailtoLink = 'mailto:' + MAIL_USER + '@' + MAIL_DOMAIN + '?subject=Portfolio%20Inquiry%20-%20Sheik%20Asphakh';
+          showToast('Opening secure mail client...');
+          window.location.href = mailtoLink;
+        });
+      });
+
+      document.querySelectorAll('.linkedin-trigger').forEach((btn) => {
+        if (LINKEDIN_URL && LINKEDIN_URL.trim() !== '') {
+          btn.setAttribute('href', LINKEDIN_URL);
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener noreferrer');
+          btn.setAttribute('data-tooltip', 'LinkedIn Profile');
+        } else {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('LinkedIn uplink will be activated soon!');
+          });
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         LIVE HUD TELEMETRY CLOCK & FOOTER YEAR
+         ----------------------------------------------------------------------- */
+      const clockEl = document.getElementById('hud-clock');
+      const yearEl = document.getElementById('year-now');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        clockEl.textContent = now.toTimeString().split(' ')[0];
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* -----------------------------------------------------------------------
+         DECRYPT TEXT EFFECT ON HERO NAME
+         ----------------------------------------------------------------------- */
+      function decryptEffect(element, finalText, durationMs = 700) {
+        if (!element) return;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
+        const steps = 18;
+        let frame = 0;
+        const interval = setInterval(() => {
+          frame++;
+          const progress = frame / steps;
+          const revealed = Math.floor(progress * finalText.length);
+          let output = '';
+          for (let i = 0; i < finalText.length; i++) {
+            if (finalText[i] === ' ') {
+              output += ' ';
+            } else if (i < revealed) {
+              output += finalText[i];
+            } else {
+              output += chars[Math.floor(Math.random() * chars.length)];
+            }
+          }
+          element.textContent = output;
+          if (frame >= steps) {
+            clearInterval(interval);
+            element.textContent = finalText;
+          }
+        }, durationMs / steps);
+      }
+
+      const heroNameEl = document.getElementById('decrypt-name');
+      decryptEffect(heroNameEl, 'Sheik Asphakh', 750);
+
+      /* -----------------------------------------------------------------------
+         ROTATING CYBERSECURITY QUOTES FEED
+         ----------------------------------------------------------------------- */
+      const cyberQuotes = [
+        {
+          text: '"Security is not a product, but a continuous process of vigilance and engineering."',
+          author: '— Bruce Schneier'
+        },
+        {
+          text: '"Defenders think in lists. Attackers think in graphs. As long as this is true, attackers win."',
+          author: '— John Lambert, Microsoft Threat Intelligence'
+        },
+        {
+          text: '"The quieter you become, the more you are able to hear."',
+          author: '— Kali Linux Motto'
+        },
+        {
+          text: '"Passwords are like toothbrushes: choose a strong one, change it when needed, and never share it."',
+          author: '— Clifford Stoll'
+        },
+        {
+          text: '"In cybersecurity, visibility is the first line of defense—every anomaly leaves a footprint."',
+          author: '— Blue Team Operations Principle'
+        },
+        {
+          text: '"Amateurs hack systems; engineers harden them from the inside out."',
+          author: '— Security Engineering Ethos'
+        }
+      ];
+
+      let currentQuoteIdx = 0;
+      const quoteTextEl = document.getElementById('quote-text');
+      const quoteAuthorEl = document.getElementById('quote-author');
+      const nextQuoteBtn = document.getElementById('next-quote-btn');
+
+      function renderQuote(idx) {
+        const q = cyberQuotes[idx % cyberQuotes.length];
+        if (quoteTextEl) quoteTextEl.textContent = q.text;
+        if (quoteAuthorEl) quoteAuthorEl.textContent = q.author;
+      }
+
+      if (nextQuoteBtn) {
+        nextQuoteBtn.addEventListener('click', () => {
+          currentQuoteIdx = (currentQuoteIdx + 1) % cyberQuotes.length;
+          renderQuote(currentQuoteIdx);
+        });
+      }
+
+      // Auto-rotate quote gently every 11 seconds
+      setInterval(() => {
+        currentQuoteIdx = (currentQuoteIdx + 1) % cyberQuotes.length;
+        renderQuote(currentQuoteIdx);
+      }, 11000);
+
+      /* -----------------------------------------------------------------------
+         INTERACTIVE CAPABILITY MATRIX DATA (ALL 19 SKILLS FROM TOOLKIT)
+         ----------------------------------------------------------------------- */
+      const skillsData = [
+        // 0x01 Programming
+        {
+          id: 'MOD-01', name: 'Python', category: 'programming', catLabel: '0x01 // PROGRAMMING', dot: 'cat-prog', level: 88,
+          radar: [88, 82, 85, 78],
+          desc: 'Primary language for security automation, log parsing, Mini-SOC alert scripting, MalGuard hash inspection, and building interactive Streamlit security tools.',
+          tags: ['Automation', 'Log Parsing', 'Threat Scripts']
+        },
+        {
+          id: 'MOD-02', name: 'C', category: 'programming', catLabel: '0x01 // PROGRAMMING', dot: 'cat-prog', level: 78,
+          radar: [82, 65, 76, 80],
+          desc: 'Low-level systems programming for understanding memory layouts, pointers, buffer behavior, and foundational systems security principles.',
+          tags: ['Memory Model', 'Systems', 'Low-Level']
+        },
+        {
+          id: 'MOD-03', name: 'SQL', category: 'programming', catLabel: '0x01 // PROGRAMMING', dot: 'cat-prog', level: 76,
+          radar: [78, 74, 72, 75],
+          desc: 'Structured querying for storing and searching SOC event logs, analyzing relational datasets, and defending against SQL injection flaws.',
+          tags: ['Log Queries', 'Databases', 'SQLi Defense']
+        },
+        {
+          id: 'MOD-04', name: 'HTML', category: 'programming', catLabel: '0x01 // PROGRAMMING', dot: 'cat-prog', level: 85,
+          radar: [84, 68, 82, 70],
+          desc: 'Semantic web markup used for building security dashboards, clean web interfaces, and understanding client-side attack surfaces.',
+          tags: ['Web Structure', 'DOM', 'Dashboards']
+        },
+        {
+          id: 'MOD-05', name: 'CSS', category: 'programming', catLabel: '0x01 // PROGRAMMING', dot: 'cat-prog', level: 82,
+          radar: [80, 62, 80, 65],
+          desc: 'Modern responsive styling, dark-mode cyber telemetry UIs, and accessible visual hierarchy for security reporting tools.',
+          tags: ['UI Systems', 'Responsive', 'Telemetry HUD']
+        },
+
+        // 0x02 Cybersecurity
+        {
+          id: 'MOD-06', name: 'Security Engineering', category: 'cybersecurity', catLabel: '0x02 // CYBERSECURITY', dot: 'cat-cyber', level: 82,
+          radar: [78, 86, 84, 88],
+          desc: 'Designing resilient software and defensive controls from first principles—focusing on least privilege, hardening, and secure workflows.',
+          tags: ['Hardening', 'Architecture', 'Zero Trust']
+        },
+        {
+          id: 'MOD-07', name: 'Threat Hunting', category: 'cybersecurity', catLabel: '0x02 // CYBERSECURITY', dot: 'cat-cyber', level: 80,
+          radar: [72, 88, 82, 86],
+          desc: 'Proactively searching through logs, network flows, and endpoint traces to uncover stealthy attacker behavior before alerts fire.',
+          tags: ['IOCs', 'Hypothesis', 'Blue Team']
+        },
+        {
+          id: 'MOD-08', name: 'SOC Fundamentals', category: 'cybersecurity', catLabel: '0x02 // CYBERSECURITY', dot: 'cat-cyber', level: 85,
+          radar: [70, 90, 86, 88],
+          desc: 'Core Security Operations Center practices: alert triage, severity classification, incident escalation, and continuous monitoring.',
+          tags: ['Mini-SOC', 'Alert Triage', 'SIEM']
+        },
+        {
+          id: 'MOD-09', name: 'Log Analysis', category: 'cybersecurity', catLabel: '0x02 // CYBERSECURITY', dot: 'cat-cyber', level: 84,
+          radar: [76, 88, 85, 84],
+          desc: 'Extracting attack timelines from authentication logs, firewall records, and web server traces to separate true incidents from noise.',
+          tags: ['Auth Logs', 'Correlation', 'Timeline']
+        },
+        {
+          id: 'MOD-10', name: 'Network Security', category: 'cybersecurity', catLabel: '0x02 // CYBERSECURITY', dot: 'cat-cyber', level: 81,
+          radar: [70, 86, 84, 85],
+          desc: 'Defending TCP/IP communications, identifying port scans and anomalous handshakes, and securing perimeter and internal traffic.',
+          tags: ['TCP/IP', 'Firewalls', 'Packet Defense']
+        },
+
+        // 0x03 Tools & Platforms
+        {
+          id: 'MOD-11', name: 'Kali Linux', category: 'tools', catLabel: '0x03 // TOOLS & PLATFORMS', dot: 'cat-tools', level: 84,
+          radar: [74, 86, 90, 84],
+          desc: 'Daily cybersecurity lab OS for command-line administration, security testing utilities, bash workflows, and network reconnaissance labs.',
+          tags: ['Linux CLI', 'Security Lab', 'Shell']
+        },
+        {
+          id: 'MOD-12', name: 'Wireshark', category: 'tools', catLabel: '0x03 // TOOLS & PLATFORMS', dot: 'cat-tools', level: 82,
+          radar: [66, 88, 88, 86],
+          desc: 'Deep packet inspection and PCAP analysis to dissect protocol behavior, spot DNS anomalies, and verify encrypted vs. cleartext traffic.',
+          tags: ['PCAP', 'Protocol Analysis', 'Traffic']
+        },
+        {
+          id: 'MOD-13', name: 'VS Code', category: 'tools', catLabel: '0x03 // TOOLS & PLATFORMS', dot: 'cat-tools', level: 90,
+          radar: [90, 76, 86, 72],
+          desc: 'Primary development workbench for Python security tools, C coursework, debugging scripts, and managing Git repositories.',
+          tags: ['IDE', 'Debugging', 'Workflow']
+        },
+        {
+          id: 'MOD-14', name: 'Git', category: 'tools', catLabel: '0x03 // TOOLS & PLATFORMS', dot: 'cat-tools', level: 83,
+          radar: [84, 78, 84, 74],
+          desc: 'Version control and collaborative publishing via GitHub—tracking project iterations, lab documentation, and live deployments.',
+          tags: ['Version Control', 'GitHub', 'CI/Pages']
+        },
+        {
+          id: 'MOD-15', name: 'Streamlit', category: 'tools', catLabel: '0x03 // TOOLS & PLATFORMS', dot: 'cat-tools', level: 80,
+          radar: [86, 76, 85, 74],
+          desc: 'Rapidly turning Python security scripts into clean interactive dashboards for Mini-SOC telemetry and MailGuard risk visualization.',
+          tags: ['Security UI', 'Python Apps', 'Dashboards']
+        },
+
+        // 0x04 Areas of Interest
+        {
+          id: 'MOD-16', name: 'AI Cybersecurity', category: 'interests', catLabel: '0x04 // RESEARCH & FOCUS', dot: 'cat-focus', level: 78,
+          radar: [82, 80, 78, 86],
+          desc: 'Exploring machine learning models for phishing detection, behavioral anomaly scoring, and defending AI systems against adversarial misuse.',
+          tags: ['ML Defense', 'Anomaly AI', 'Future Tech']
+        },
+        {
+          id: 'MOD-17', name: 'Secure Systems', category: 'interests', catLabel: '0x04 // RESEARCH & FOCUS', dot: 'cat-focus', level: 80,
+          radar: [78, 84, 80, 88],
+          desc: 'Studying OS hardening, access control models, and fault-tolerant architectures built to withstand real-world intrusion attempts.',
+          tags: ['Hardening', 'Architecture', 'Resilience']
+        },
+        {
+          id: 'MOD-18', name: 'Detection Engineering', category: 'interests', catLabel: '0x04 // RESEARCH & FOCUS', dot: 'cat-focus', level: 83,
+          radar: [80, 89, 86, 88],
+          desc: 'Crafting high-signal, low-noise detection logic that catches malicious TTPs accurately inside SIEM and Mini-SOC pipelines.',
+          tags: ['Detection Rules', 'TTPs', 'Signal Quality']
+        },
+        {
+          id: 'MOD-19', name: 'Digital Forensics', category: 'interests', catLabel: '0x04 // RESEARCH & FOCUS', dot: 'cat-focus', level: 79,
+          radar: [70, 84, 82, 88],
+          desc: 'Investigating digital artifacts, file metadata, and hash footprints to reconstruct security incidents with precision and integrity.',
+          tags: ['Artifacts', 'Hashing', 'Investigation']
+        }
+      ];
+
+      const matrixEl = document.getElementById('skill-matrix');
+      const inspCode = document.getElementById('insp-code');
+      const inspTitle = document.getElementById('insp-title');
+      const inspCat = document.getElementById('insp-cat');
+      const inspDesc = document.getElementById('insp-desc');
+      const inspTags = document.getElementById('insp-tags');
+      const radarPoly = document.getElementById('radar-poly');
+
+      let activeFilter = 'all';
+      let selectedSkillId = 'MOD-01';
+
+      function updateInspector(skill) {
+        if (!skill) return;
+        selectedSkillId = skill.id;
+        if (inspCode) inspCode.textContent = skill.id;
+        if (inspTitle) inspTitle.textContent = skill.name;
+        if (inspCat) inspCat.textContent = skill.catLabel;
+        if (inspDesc) inspDesc.textContent = skill.desc;
+
+        if (inspTags) {
+          inspTags.innerHTML = skill.tags
+            .map((t) => '<span class="inspector-tag">' + t + '</span>')
+            .join('');
+        }
+
+        // Update dynamic SVG radar polygon [top, right, bottom, left]
+        if (radarPoly && skill.radar) {
+          const [topVal, rightVal, bottomVal, leftVal] = skill.radar;
+          const scale = 0.8;
+          const pTop = '100,' + (100 - topVal * scale).toFixed(1);
+          const pRight = (100 + rightVal * scale).toFixed(1) + ',100';
+          const pBottom = '100,' + (100 + bottomVal * scale).toFixed(1);
+          const pLeft = (100 - leftVal * scale).toFixed(1) + ',100';
+          radarPoly.setAttribute('points', `${pTop} ${pRight} ${pBottom} ${pLeft}`);
+        }
+      }
+
+      function renderMatrix() {
+        if (!matrixEl) return;
+        const filtered = activeFilter === 'all'
+          ? skillsData
+          : skillsData.filter((s) => s.category === activeFilter);
+
+        matrixEl.innerHTML = '';
+        filtered.forEach((skill) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'skill-node' + (skill.id === selectedSkillId ? ' selected' : '');
+          btn.innerHTML = `
+            <div class="skill-node-top">
+              <span>${skill.id}</span>
+              <span class="skill-dot ${skill.dot}"></span>
+            </div>
+            <div class="skill-name">${skill.name}</div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width: ${skill.level}%;"></div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            updateInspector(skill);
+            document.querySelectorAll('.skill-node').forEach((n) => n.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+          btn.addEventListener('mouseenter', () => {
+            updateInspector(skill);
+            document.querySelectorAll('.skill-node').forEach((n) => n.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+          matrixEl.appendChild(btn);
+        });
+
+        if (filtered.length > 0 && !filtered.some((s) => s.id === selectedSkillId)) {
+          updateInspector(filtered[0]);
+          const firstNode = matrixEl.querySelector('.skill-node');
+          if (firstNode) firstNode.classList.add('selected');
+        }
+      }
+
+      document.querySelectorAll('.domain-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.domain-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeFilter = tab.getAttribute('data-filter') || 'all';
+          renderMatrix();
+        });
+      });
+
+      renderMatrix();
+      updateInspector(skillsData[0]);
+
+      /* -----------------------------------------------------------------------
+         INTERACTIVE KALI-STYLE TERMINAL LOGIC
+         ----------------------------------------------------------------------- */
+      const termOutput = document.getElementById('term-output');
+      const termForm = document.getElementById('term-form');
+      const termInput = document.getElementById('term-input');
+
+      function appendTermLine(html, className = '') {
+        if (!termOutput) return;
+        const div = document.createElement('div');
+        div.className = 'term-line ' + className;
+        div.innerHTML = html;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        appendTermLine('<span class="t-prompt">asphakh@sec:~$</span> <span class="t-cmd">' + cmd.replace(/</g, '&lt;') + '</span>');
+
+        switch (cmd) {
+          case 'help':
+            appendTermLine('Available commands: <span class="t-cyan">whoami</span>, <span class="t-cyan">education</span>, <span class="t-cyan">skills</span>, <span class="t-cyan">projects</span>, <span class="t-cyan">quote</span>, <span class="t-cyan">scan</span>, <span class="t-cyan">contact</span>, <span class="t-cyan">clear</span>', 't-muted');
+            break;
+          case 'whoami':
+            appendTermLine('Operator: <span class="t-cyan">Sheik Asphakh</span> // Cybersecurity Student &amp; Defensive Builder', 't-muted');
+            appendTermLine('Focus: SOC Fundamentals, Threat Hunting, Log Analysis &amp; Secure Systems.', 't-muted');
+            break;
+          case 'education':
+            appendTermLine('Institution: <span class="t-cyan">Anil Neerukonda Institute of Technology and Sciences (ANITS)</span>', 't-muted');
+            appendTermLine('Degree: Cybersecurity | Expected Graduation: <span class="t-prompt">2029</span>', 't-muted');
+            break;
+          case 'skills':
+            appendTermLine('[PROG] C, Python, HTML, CSS, SQL', 't-cyan');
+            appendTermLine('[CYBER] Security Eng, Threat Hunting, SOC, Log Analysis, Network Sec', 't-prompt');
+            appendTermLine('[TOOLS] Kali Linux, Wireshark, VS Code, Git, Streamlit', 't-amber');
+            break;
+          case 'projects':
+            appendTermLine('1. <span class="t-cyan">Mini-SOC</span> — Lightweight SIEM &amp; Log Telemetry Dashboard', 't-muted');
+            appendTermLine('2. <span class="t-prompt">MalGuard</span> — Static Malware Triage &amp; Hash Sentinel', 't-muted');
+            appendTermLine('3. <span class="t-amber">MailGuard</span> — Phishing &amp; Email Header Risk Analyzer', 't-muted');
+            appendTermLine('4. <span class="t-cyan">NetSentinel</span> — Packet &amp; Port-Scan Anomaly Lab', 't-muted');
+            break;
+          case 'quote': {
+            const q = cyberQuotes[Math.floor(Math.random() * cyberQuotes.length)];
+            appendTermLine(q.text + ' <span class="t-cyan">' + q.author + '</span>', 't-amber');
+            break;
+          }
+          case 'scan':
+            appendTermLine('[*] Running quick portfolio integrity check...', 't-cyan');
+            setTimeout(() => {
+              appendTermLine('[OK] Zero exposed credentials. Email privacy shield: ACTIVE.', 't-prompt');
+              appendTermLine('[OK] Mini-SOC, MalGuard &amp; MailGuard status: OPERATIONAL.', 't-prompt');
+            }, 320);
+            break;
+          case 'contact':
+            appendTermLine('Privacy Shield Active: Use the Email, GitHub, or LinkedIn symbols in the dock to connect securely.', 't-cyan');
+            break;
+          case 'clear':
+            if (termOutput) termOutput.innerHTML = '';
+            break;
+          default:
+            appendTermLine('Command not found: "' + cmd.replace(/</g, '&lt;') + '". Type <span class="t-cyan">help</span> to view valid commands.', 't-amber');
+        }
+      }
+
+      if (termForm && termInput) {
+        termForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          executeCommand(termInput.value);
+          termInput.value = '';
+        });
+      }
+
+      document.querySelectorAll('.cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          executeCommand(chip.getAttribute('data-cmd') || '');
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         SUBTLE INTERACTIVE NETWORK TOPOLOGY CANVAS
+         ----------------------------------------------------------------------- */
+      const canvas = document.getElementById('cyber-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        const mouse = { x: -999, y: -999 };
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(54, Math.max(24, Math.floor(width / 28)));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 1.6 + 1.1
+          }));
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+
+        resizeCanvas();
+
+        function drawNetwork() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+            ctx.fill();
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = 'rgba(0, 240, 255,' + ((1 - dist / 135) * 0.16).toFixed(3) + ')';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+
+            // Connect to cursor softly
+            const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (md < 160) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = 'rgba(16, 185, 129,' + ((1 - md / 160) * 0.25).toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(drawNetwork);
+        }
+
+        drawNetwork();
+      }
+    })();
+  </script>
 </body>
 </html>
